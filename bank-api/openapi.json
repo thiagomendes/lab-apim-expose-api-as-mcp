@@ -1,0 +1,59 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+        "title": "Futurist Bank API",
+        "description": "API for account management and bank transfers.",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "https://<YOUR_FUNC_APP>.azurewebsites.net/api"
+        }
+    ],
+    "paths": {
+        "/beneficiaries": {
+            "get": {
+                "operationId": "listBeneficiaries",
+                "summary": "List registered beneficiaries",
+                "description": "Returns a list of people available to receive transfers, including their IDs and names.",
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/transfer": {
+            "post": {
+                "operationId": "performTransfer",
+                "summary": "Perform financial transfer",
+                "description": "Executes a money transfer to a specific beneficiary.",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "beneficiary_id": {
+                                        "type": "string",
+                                        "description": "The beneficiary ID obtained from the listing"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "The monetary amount to be transferred"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Transfer performed successfully"
+                    }
+                }
+            }
+        }
+    }
+}

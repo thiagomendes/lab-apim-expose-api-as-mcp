@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Azure Functions
+bank-api/local.settings.json
+bank-api/.python_packages/
+.funcignore
+
+# VS Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+# Ignore mcp.json as it contains the specific dynamic URL
+.vscode/mcp.json
+
+# Lab specific
+env-setup.sh
+
+# OS
+.DS_Store
+Thumbs.db
